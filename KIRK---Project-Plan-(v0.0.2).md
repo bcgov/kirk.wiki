@@ -8,12 +8,12 @@ development of KIRK (Keeping Information Replicated Kontinuously).
 The long term high level objectives of KIRK are:
 
 -   To be a self serve replication tool that allows clients to have
-    > complete control over their replications. (configuration,
-    > scheduling, retrieve status, logs, notifications etc)
+    complete control over their replications. (configuration,
+    scheduling, retrieve status, logs, notifications etc)
 
 -   API with replication metadata that can be integrated with the BC
-    > Data Catalog allowing sharing of replication information in the
-    > catalog.
+    Data Catalog allowing sharing of replication information in the
+    catalog.
 
 Version 1 of kirk was implemented in November 2018. There is a
 significant amount of development work that needs to take place in order
