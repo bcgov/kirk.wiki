@@ -224,8 +224,6 @@ implementation:
 
 ![archdiagram](https://lh3.googleusercontent.com/us_p5mLRD5qWss-1m5ogO8zzmYMxkUnuUrPEOqd63hj1zltf851DUPxDXm5tZU59tFpWjWFM1s0pDMBp1D5p=w729-h814-rw)
 
-=================================================================================
-
 KIRK Short Term Plan
 ====================
 
