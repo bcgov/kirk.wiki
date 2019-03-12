@@ -79,32 +79,32 @@ replication vs previous bespoke solutions.
 Experience using FME Server has identified the following problems:
 
 -   Replication metadata gets defined inside individual replication
-    > scripts. Extracting information from these scripts is awkward and
-    > frequently requires reverse engineering the .FMW file format.
+    scripts. Extracting information from these scripts is awkward and
+    frequently requires reverse engineering the .FMW file format.
 
 -   Related to the previous issue being able to build the relationship
-    > between source / destination and replication script given any
-    > single piece of information is difficult
+    between source / destination and replication script given any
+    single piece of information is difficult
 
 -   Testing replications against different environments (DLV/TST/PRD)
-    > requires editing replication scripts connection parameters. Human
-    > error has frequently resulted in DLV or TST scripts getting
-    > implemented instead of PRD versions.
+    requires editing replication scripts connection parameters. Human
+    error has frequently resulted in DLV or TST scripts getting
+    implemented instead of PRD versions.
 
 -   Related to previous idea, FME\'s power and flexibility is also its
-    > downfall when used as an enterprise scale replication tool. There
-    > are so many configuration options that can easily be set
-    > incorrectly resulting in replication failures, or worse still
-    > successful replications from the standpoint of the software, but
-    > not accomplishing what we intended.
+    downfall when used as an enterprise scale replication tool. There
+    are so many configuration options that can easily be set
+    incorrectly resulting in replication failures, or worse still
+    successful replications from the standpoint of the software, but
+    not accomplishing what we intended.
 
 -   Repliciaton scripts require the embedding / duplication of database
-    > credential which makes updating credentials cumbersome.
+    credential which makes updating credentials cumbersome.
 
 -   There is no api that can be used to update FMW scripts. Our current
-    > inventory of 400+ scripts make updating cumbersome. This means
-    > that implementing things like incremental updates requires editing
-    > individual scripts.
+    inventory of 400+ scripts make updating cumbersome. This means
+    that implementing things like incremental updates requires editing
+    individual scripts.
 
 #### DataBC FME Framework
 
@@ -114,27 +114,27 @@ requirements perspective. The framework is made up of the following
 components:
 
 -   *Standardized Parameterization of Scripts* - a standard way of
-    > defining source / destination in FME scripts making it possible to
-    > build the relationship between source / destination / FME Script
+    defining source / destination in FME scripts making it possible to
+    build the relationship between source / destination / FME Script
 
 -   *Parameterization of Destination Environment* - Allows us to use the
-    > same script to replicate to DLV / TST / PRD environments. Also
-    > allows us to migrate entire replication system to new databases
-    > without having to edit individual scripts.
+    same script to replicate to DLV / TST / PRD environments. Also
+    allows us to migrate entire replication system to new databases
+    without having to edit individual scripts.
 
 -   *Automated Credential Retrieval* - Framework scripts allow us to
-    > remove embedded authentication credentials from replication
-    > scripts. The framework retrieves credentials from PMP using an API
-    > key at run time.
+    remove embedded authentication credentials from replication
+    scripts. The framework retrieves credentials from PMP using an API
+    key at run time.
 
 -   *Easy Injection of Startup / Shutdown Processes - We can inject in
-    > processes into the* Framework scripts at the start and conclusion
-    > of each replication script. Currently we have processes to provide
-    > notifications on failures, report on replication status, run
-    > database analyze after data loads, etc. Some ideas that are
-    > currently not implemented that the framework would enable include:
-    > adding data model validation at startup, and data validation at
-    > shutdown.
+    processes into the* Framework scripts at the start and conclusion
+    of each replication script. Currently we have processes to provide
+    notifications on failures, report on replication status, run
+    database analyze after data loads, etc. Some ideas that are
+    currently not implemented that the framework would enable include:
+    adding data model validation at startup, and data validation at
+    shutdown.
 
 Framework standardization also allows us to much more easily test how
 proposed architectural changes will impact our replication systems. With
@@ -159,7 +159,7 @@ following things requires individual script editing:
 -   Implementation of failed features handling
 
 -   Tracking of more detailed replication metadata, when replication
-    > attempted, what data changed, etc
+    attempted, what data changed, etc
 
 Kirk Addresses many of these shortcomings. Many of the ideas behind KIRK
 were originally implemented in a proof of concept project called Data
@@ -327,13 +327,13 @@ remove it from FME Server, and implement scheduling within KIRK using
 either one of the following options or something similar:
 
 -   Reddis Queue
-    > [[http://python-rq.org/]{.underline}](http://python-rq.org/)
+    [[http://python-rq.org/]{.underline}](http://python-rq.org/)
 
 -   Celery
-    > [[http://www.celeryproject.org/]{.underline}](http://www.celeryproject.org/)
+    [[http://www.celeryproject.org/]{.underline}](http://www.celeryproject.org/)
 
 -   Advanced Python Scheduler
-    > [[https://pypi.org/project/APScheduler/]{.underline}](https://pypi.org/project/APScheduler/)
+    [[https://pypi.org/project/APScheduler/]{.underline}](https://pypi.org/project/APScheduler/)
 
 #### Authorization for running jobs
 
@@ -388,7 +388,7 @@ metadata information that clients are frequently requesting. This
 includes information like:
 
 -   When did the data actually last change as opposed to when was the
-    > last replication.
+    last replication.
 
 -   When was the last attempted replication
 
@@ -472,24 +472,24 @@ requires significant customization.
 We have explored the the following other replication technologies:
 
 -   Kettle
-    > [[https://community.hitachivantara.com/docs/DOC-1009855]{.underline}](https://community.hitachivantara.com/docs/DOC-1009855)
+    [[https://community.hitachivantara.com/docs/DOC-1009855]{.underline}](https://community.hitachivantara.com/docs/DOC-1009855)
 
 -   Apache NiFi
-    > [[https://nifi.apache.org/]{.underline}](https://nifi.apache.org/)
+    [[https://nifi.apache.org/]{.underline}](https://nifi.apache.org/)
 
 -   NiFi vs Streamset
-    > [[https://statsbot.co/blog/open-source-etl/]{.underline}](https://statsbot.co/blog/open-source-etl/)
+    [[https://statsbot.co/blog/open-source-etl/]{.underline}](https://statsbot.co/blog/open-source-etl/)
 
 The following bullets summarize the main reasons for continuing to build
 KIRK on top of FME Server:
 
 -   We are embedded with FME Server. Transitioning to a new tool without
-    > introducing service interruptions would require significantly more
-    > work and effort
+    introducing service interruptions would require significantly more
+    work and effort
 
 -   Staff and contractors are familiar with using FME and building
-    > replications that we manage on their behalf
+    replications that we manage on their behalf
 
 -   ESRI SDE! ESRI no longer supports SDE Sdk\'s. They only support
-    > writing to SDE through their own tools. FME is the best option
-    > currently available for writing to ESRI SDE.
+    writing to SDE through their own tools. FME is the best option
+    currently available for writing to ESRI SDE.
